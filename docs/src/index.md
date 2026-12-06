@@ -12,9 +12,9 @@ CurrentModule = DecisionRules
 
 ![The same diagram in a narrow layout.](assets/diagrams/tsddr-compact.svg)
 ```@raw html
-<figcaption><i>Policies emit a state target for every stage, one deterministic-equivalent problem realizes them, duality prices them, and automatic differentiation carries the price back to the policy weights. Redrawn from Fig. 1 of <a href="https://arxiv.org/abs/2405.14973">arXiv:2405.14973</a>.</i></figcaption>
+<figcaption><i>Policies emit a state target for every stage, one deterministic-equivalent problem realizes them, duality prices them, and automatic differentiation carries the price back to the policy weights. Redrawn from Fig. 1 of <a href="https://arxiv.org/abs/2405.14973v2">arXiv:2405.14973v2</a>.</i></figcaption>
 </figure>
-<p class="dr-lede">A policy for a constrained multistage system must return actions that satisfy the operating model at every stage. DecisionRules.jl trains policies whose outputs are state targets, realized by an optimization over the operating model written in JuMP, with gradients read from the multipliers of the target constraints instead of differentiated through solver iterations. It implements two-stage generalized decision rules (TS-GDR) and their deep instantiation, two-stage deep decision rules (TS-DDR), introduced in <a href="https://arxiv.org/abs/2405.14973">arXiv:2405.14973</a>.</p>
+<p class="dr-lede">A policy for a constrained multistage system must return actions that satisfy the operating model at every stage. DecisionRules.jl trains policies whose outputs are state targets, realized by an optimization over the operating model written in JuMP, with gradients read from the multipliers of the target constraints instead of differentiated through solver iterations. It implements two-stage generalized decision rules (TS-GDR) and their deep instantiation, two-stage deep decision rules (TS-DDR), described in the <a href="assets/papers/generalized-decision-rules.pdf">extended paper (PDF, including Appendices A–K)</a>.</p>
 ```
 
 ## Where to go next
@@ -84,10 +84,11 @@ choice among the training formulations.
 ## Citation
 
 ```bibtex
-@article{rosemberg2024efficiently,
-  title={Efficiently Training Deep-Learning Parametric Policies using Lagrangian Duality},
-  author={Rosemberg, Andrew and Street, Alexandre and Vallad{\~a}o, Davi M and Van Hentenryck, Pascal},
-  journal={arXiv preprint arXiv:2405.14973},
-  year={2024}
+@misc{rosemberg2026generalized,
+  title={Generalized Decision Rules for Short- and Long-Term Storage Management in Power Systems},
+  author={Rosemberg, Andrew W. and Street, Alexandre and Vallad{\~a}o, Davi M. and Bent, Russell and Van Hentenryck, Pascal},
+  year={2026},
+  note={Extended preprint},
+  url={https://github.com/LearningToOptimize/DecisionRules.jl/blob/main/docs/src/assets/papers/generalized-decision-rules.pdf}
 }
 ```

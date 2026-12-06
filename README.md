@@ -14,9 +14,9 @@
     <img src="docs/src/assets/diagrams/tsddr.svg" width="760" alt="TS-DDR training. A sampled uncertainty omega drives per-stage policies pi_t that emit a state target x-hat_t for every stage. One deterministic-equivalent problem over the whole horizon minimizes the stage costs plus a penalty on the slack delta_t, subject to the dynamics, the constraints h, and the target constraints x_t + delta_t = x-hat_t, whose multiplier is lambda. By duality lambda is the gradient of the optimal value Q with respect to the targets, and automatic differentiation multiplies it by the policy Jacobian to update theta.">
   </picture>
 </p>
-<p align="center"><i>Policies emit a state target for every stage, one deterministic-equivalent problem realizes them, duality prices them, and automatic differentiation carries the price back to the policy weights (redrawn from Fig. 1 of <a href="https://arxiv.org/abs/2405.14973">arXiv:2405.14973</a>).</i></p>
+<p align="center"><i>Policies emit a state target for every stage, one deterministic-equivalent problem realizes them, duality prices them, and automatic differentiation carries the price back to the policy weights (redrawn from Fig. 1 of <a href="https://arxiv.org/abs/2405.14973v2">arXiv:2405.14973v2</a>).</i></p>
 
-A policy for a constrained multistage system must return actions that satisfy the operating model at every stage. DecisionRules.jl trains policies whose outputs are state targets, realized by an optimization over the operating model written in JuMP, with gradients read from the multipliers of the target constraints instead of differentiated through solver iterations. It implements two-stage generalized decision rules (TS-GDR) and their deep instantiation, two-stage deep decision rules (TS-DDR), introduced in [arXiv:2405.14973](https://arxiv.org/abs/2405.14973); the companion package [DecisionRulesExa.jl](https://github.com/LearningToOptimize/DecisionRulesExa.jl) trains the same policies on GPUs.
+A policy for a constrained multistage system must return actions that satisfy the operating model at every stage. DecisionRules.jl trains policies whose outputs are state targets, realized by an optimization over the operating model written in JuMP, with gradients read from the multipliers of the target constraints instead of differentiated through solver iterations. It implements two-stage generalized decision rules (TS-GDR) and their deep instantiation, two-stage deep decision rules (TS-DDR), described in the [extended paper (PDF, including Appendices A–K)](docs/src/assets/papers/generalized-decision-rules.pdf). The companion package [DecisionRulesExa.jl](https://github.com/LearningToOptimize/DecisionRulesExa.jl) trains the same policies on GPUs.
 
 ## Installation
 
@@ -264,11 +264,12 @@ julia --project -e 'using Pkg; Pkg.test()'
 If you use this package in academic work, please cite:
 
 ```bibtex
-@article{rosemberg2024efficiently,
-  title={Efficiently Training Deep-Learning Parametric Policies using Lagrangian Duality},
-  author={Rosemberg, Andrew and Street, Alexandre and Vallad{\~a}o, Davi M and Van Hentenryck, Pascal},
-  journal={arXiv preprint arXiv:2405.14973},
-  year={2024}
+@misc{rosemberg2026generalized,
+  title={Generalized Decision Rules for Short- and Long-Term Storage Management in Power Systems},
+  author={Rosemberg, Andrew W. and Street, Alexandre and Vallad{\~a}o, Davi M. and Bent, Russell and Van Hentenryck, Pascal},
+  year={2026},
+  note={Extended preprint},
+  url={https://github.com/LearningToOptimize/DecisionRules.jl/blob/main/docs/src/assets/papers/generalized-decision-rules.pdf}
 }
 ```
 
